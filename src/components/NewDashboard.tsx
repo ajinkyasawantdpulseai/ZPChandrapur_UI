@@ -1042,22 +1042,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
 
         {/* Stats Section */}
         <section className="relative -mt-22 z-30 max-w-7xl mx-auto px-8">
-            <div className="bg-gradient-to-r from-yellow-400 via-green-400 to-amber-500 rounded-2xl shadow-2xl p-1">
-            <div className="bg-white rounded-xl p-8 grid grid-cols-1 md:grid-cols-4 gap-6">
-                {stats.map((stat, index) => (
-                <div key={index} className="text-center py-4">
-                    <div className="flex justify-center mb-3">
-                    <div className="bg-gradient-to-br from-yellow-400 to-amber-500 p-3 rounded-xl shadow-lg">
-                        <stat.icon className="w-6 h-6 text-brown-900" />
-                    </div>
-                    </div>
-                    <div className="text-3xl font-bold text-brown-800 mb-1">{stat.value}</div>
-                    <div className="text-sm text-brown-600 font-semibold">{stat.label}</div>
-                </div>
-                ))}
+        <div className="bg-gradient-to-r from-yellow-400 via-green-400 to-amber-500 rounded-2xl shadow-2xl p-1">
+            <div className="bg-white rounded-xl overflow-hidden">
+            <img
+                src="Chanda.png"
+                alt="Statistics Header"
+                className="w-full h-full object-cover"
+            />
             </div>
-            </div>
-        </section>        
+        </div>
+        </section>
+      
 
       {/* Applications Section */}
       <section className="max-w-7xl mx-auto px-8 py-20">
