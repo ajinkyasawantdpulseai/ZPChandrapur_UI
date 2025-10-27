@@ -954,10 +954,85 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
               </div>
             </div>
             </div>
+
+            {/* Right side navigation with proper spacing */}
             <div className="flex items-center space-x-8">
-            <a href="#dashboard" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Dashboard</a>
-            <a href="#reports" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Reports</a>
-            <a href="#profile" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Profile</a>
+            <LanguageSwitcher />
+            {/* <a href="#dashboard" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Dashboard</a> */}
+            {/* <a href="#reports" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Reports</a> */}
+            {/* <a href="#profile" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Profile</a> */}
+            
+            {/* User Profile Dropdown */}
+            <div className="relative user-profile-dropdown">
+            <button
+                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                className="group flex items-center space-x-3 px-4 py-2 text-white rounded-2xl transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:shadow-lg backdrop-blur-sm"
+                >
+                <div className="bg-gradient-to-br from-white/30 to-white/10 p-2 rounded-full shadow-lg">
+                    <User className="h-4 w-4 text-white group-hover:text-yellow-400 transition-colors" />
+                </div>
+                <div className="text-left">
+                    <div className="text-sm font-medium text-white group-hover:text-yellow-400 transition-colors">
+                    {userProfile?.name || user.email?.split('@')[0]}
+                    </div>
+                    <div className="text-xs text-white/80 group-hover:text-yellow-300 transition-colors">
+                    {t(`roles.${userRole}`)}
+                    </div>
+                </div>
+                <ChevronDown className="h-4 w-4 text-white transition-colors group-hover:text-yellow-400" />
+            </button>
+
+
+            {isProfileOpen && (
+                <div className="absolute right-0 mt-2 w-64 bg-white rounded-3xl shadow-2xl border border-purple-200/50 py-2 z-[60] backdrop-blur-lg overflow-hidden">
+                {/* Profile Header */}
+                <div className="px-6 py-4 border-b border-gradient-to-r from-purple-100 to-pink-100">
+                    <div className="flex items-center space-x-3">
+                    <div className="bg-gradient-to-br from-indigo-100 to-purple-100 p-3 rounded-2xl shadow-lg">
+                        <User className="h-5 w-5 text-indigo-600" />
+                    </div>
+                    <div>
+                        <div className="font-medium text-gray-900">
+                        {userProfile?.name || user.email?.split('@')[0]}
+                        </div>
+                        <div className="text-sm text-gray-500">
+                        {userProfile?.role_name ? t(`roles.${userProfile.role_name}`) : t(`roles.${userRole}`)}
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                {/* Profile Actions */}
+                <div className="py-2">
+                    <button 
+                    className="w-full text-left px-6 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-purple-50 rounded-2xl mx-2 transition-all duration-300 hover:scale-105 flex items-center space-x-3"
+                    onClick={() => {
+                        // Show user profile details
+                        alert(`Profile Details:\nName: ${userProfile?.name || 'Not set'}\nEmail: ${userProfile?.email || 'Not available'}\nPhone: ${userProfile?.phone_number || 'Not set'}\nRole: ${userProfile?.role_name || 'Not assigned'}`);
+                    }}
+                    >
+                    <User className="h-4 w-4" />
+                    <span>{t('profile.userProfile')}</span>
+                    </button>
+                    <button className="w-full text-left px-6 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 rounded-2xl mx-2 transition-all duration-300 hover:scale-105 flex items-center space-x-3">
+                    <Settings className="h-4 w-4" />
+                    <span>{t('navigation.settings')}</span>
+                    </button>
+                </div>
+
+                {/* Sign Out */}
+                <div className="border-t border-gray-100 pt-2">
+                    <button
+                    onClick={handleSignOut}
+                    className="w-full text-left px-6 py-3 text-sm text-red-600 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 rounded-2xl mx-2 transition-all duration-300 hover:scale-105 flex items-center space-x-3"
+                    >
+                    <LogOut className="h-4 w-4" />
+                    <span>{t('auth.signOut')}</span>
+                    </button>
+                </div>
+                </div>
+            )}
+            </div>
             </div>
         </nav>
 
