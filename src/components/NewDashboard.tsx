@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Building2, Users, Calendar, FileText, TrendingUp, User, Settings, LogOut, ChevronDown, Smartphone, Globe, Shield, Eye, CreditCard as Edit, Trash2, UserCheck, ArrowRight, BarChart3, Camera, MapPin, Clock, CheckCircle, AlertCircle, DollarSign, Activity } from 'lucide-react';
+// import { Building2, Users, Calendar, FileText, TrendingUp, User, Settings, LogOut, ChevronDown, Smartphone, Globe, Shield, Eye, CreditCard as Edit, Trash2, UserCheck, ArrowRight, BarChart3, Camera, MapPin, Clock, CheckCircle, AlertCircle, DollarSign, Activity } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { usePermissions } from '../hooks/usePermissions';
 import { PermissionGuard } from './PermissionGuard';
@@ -11,6 +11,12 @@ import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 // Import ERMSDashboard directly since lazy loading is causing issues
 import { ERMSDashboard } from './ERMSDashboard';
+
+// new imports
+import { Building2, FileText, Users, Map, Calendar, Phone, Mail, MapPin, ChevronRight, Award, TrendingUp, Home, User, Settings, LogOut, ChevronDown, Smartphone, Globe, Shield, Eye, CreditCard as Edit, Trash2, UserCheck, ArrowRight, BarChart3, Camera, Clock, CheckCircle, AlertCircle, DollarSign, Activity } from 'lucide-react';
+import ImageSlider from './ImageSlider';
+import GallerySlider from './GallerySlider';
+
 
 // E-estimate iframe component
 const EEstimateFrame: React.FC<{ user: SupabaseUser; onBack: () => void }> = ({ user, onBack }) => {
@@ -759,6 +765,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
     const app = systems.find(s => s.id === selectedApp);
     if (!app) return null;
 
+    
     return (
       <div className="min-h-screen bg-gray-50">
         {/* Navigation Header */}
@@ -881,165 +888,185 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
     );
   }
 
+    const stats = [
+    { label: 'Active Employees', value: '1,245', icon: Users },
+    { label: 'Departments', value: '28', icon: Building2 },
+    { label: 'Pending Tasks', value: '342', icon: Calendar },
+    { label: 'Efficiency Rate', value: '94.5%', icon: TrendingUp }
+  ];
+
+    const applications = [
+    {
+      title: 'Employee Portal',
+      description: 'Manage attendance, payroll, leave applications, and performance reviews',
+      icon: Users,
+      color: 'from-yellow-500 to-amber-600',
+      url: '#employee-portal'
+    },
+    {
+      title: 'Document Management',
+      description: 'Upload, track, and approve official documents and file records',
+      icon: FileText,
+      color: 'from-green-500 to-emerald-600',
+      url: '#documents'
+    },
+    {
+      title: 'Task Assignment',
+      description: 'Assign, track, and monitor departmental tasks and workflows',
+      icon: Calendar,
+      color: 'from-amber-700 to-yellow-600',
+      url: '#tasks'
+    },
+    {
+      title: 'Asset Management',
+      description: 'Track government assets, inventory, and equipment allocation',
+      icon: Map,
+      color: 'from-green-600 to-teal-600',
+      url: '#assets'
+    }
+  ];
+
   // Main Dashboard View
   return (
-    <div className="min-h-screen bg-gray-50">
+    // <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-yellow-50 to-green-50">
       {/* Navigation Header */}
-      <nav className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-xl border-b border-purple-200/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+        <nav className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6">
+            
             {/* Logo and Title */}
             <div className="flex items-center space-x-3">
-              <img 
+            {/* <div className="bg-gradient-to-br from-yellow-400 to-amber-500 p-3 rounded-lg shadow-lg border-2 border-yellow-300"> */}
+                <div className="bg-transparent p-0 rounded-lg shadow-lg border-2 border-white/30">
+                {/* <Building2 className="w-8 h-8 text-brown-900" /> */}
+                <img 
                 src="Zpchandrapurlogo.png" 
                 alt="ZP Chandrapur Logo" 
-                className="h-12 w-12 object-contain rounded-2xl shadow-lg"
-              />
+                className="h-20 w-20 object-contain rounded-2xl shadow-lg"                />
+            </div>
+            <div className="flex items-center space-x-3">
               <div>
-                <h1 className="text-lg font-semibold text-white">
+                <h1 className="text-white text-2xl font-bold tracking-tight drop-shadow-lg">
                   {t('dashboard.title')}
                 </h1>
-                <p className="text-xs text-white/80">
+                <p className="text-yellow-200 text-sm font-semibold">
                   {t('dashboard.subtitle')}
                 </p>
               </div>
             </div>
-
-            {/* Right side navigation with proper spacing */}
-            <div className="flex items-center space-x-6">
-              {/* Language Switcher */}
-              <LanguageSwitcher />
-              
-              {/* User Profile Dropdown */}
-              <div className="relative user-profile-dropdown">
-                <button
-                  onClick={() => setIsProfileOpen(!isProfileOpen)}
-                  className="flex items-center space-x-3 px-4 py-2 text-white hover:bg-white/20 rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-lg backdrop-blur-sm"
-                >
-                  <div className="bg-gradient-to-br from-white/30 to-white/10 p-2 rounded-full shadow-lg">
-                    <User className="h-4 w-4 text-white" />
-                  </div>
-                  <div className="text-left">
-                    <div className="text-sm font-medium text-white">
-                      {userProfile?.name || user.email?.split('@')[0]}
-                    </div>
-                    <div className="text-xs text-white/80">{t(`roles.${userRole}`)}</div>
-                  </div>
-                  <ChevronDown className={`h-4 w-4 text-white transition-transform duration-200 ${isProfileOpen ? 'rotate-180' : ''}`} />
-                </button>
-
-                {isProfileOpen && (
-                  <div className="absolute right-0 mt-2 w-64 bg-white rounded-3xl shadow-2xl border border-purple-200/50 py-2 z-[60] backdrop-blur-lg">
-                    {/* Profile Header */}
-                    <div className="px-6 py-4 border-b border-gradient-to-r from-purple-100 to-pink-100">
-                      <div className="flex items-center space-x-3">
-                        <div className="bg-gradient-to-br from-indigo-100 to-purple-100 p-3 rounded-2xl shadow-lg">
-                          <User className="h-5 w-5 text-indigo-600" />
-                        </div>
-                        <div>
-                          <div className="font-medium text-gray-900">
-                            {userProfile?.name || user.email?.split('@')[0]}
-                          </div>
-                          <div className="text-sm text-gray-500">
-                            {userProfile?.role_name ? t(`roles.${userProfile.role_name}`) : t(`roles.${userRole}`)}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Profile Actions */}
-                    <div className="py-2">
-                      <button 
-                        className="w-full text-left px-6 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-purple-50 rounded-2xl mx-2 transition-all duration-300 hover:scale-105 flex items-center space-x-3"
-                        onClick={() => {
-                          // Show user profile details
-                          alert(`Profile Details:\nName: ${userProfile?.name || 'Not set'}\nEmail: ${userProfile?.email || 'Not available'}\nPhone: ${userProfile?.phone_number || 'Not set'}\nRole: ${userProfile?.role_name || 'Not assigned'}`);
-                        }}
-                      >
-                        <User className="h-4 w-4" />
-                        <span>{t('profile.userProfile')}</span>
-                      </button>
-                      <button className="w-full text-left px-6 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 rounded-2xl mx-2 transition-all duration-300 hover:scale-105 flex items-center space-x-3">
-                        <Settings className="h-4 w-4" />
-                        <span>{t('navigation.settings')}</span>
-                      </button>
-                    </div>
-
-                    {/* Sign Out */}
-                    <div className="border-t border-gray-100 pt-2">
-                      <button
-                        onClick={handleSignOut}
-                        className="w-full text-left px-6 py-3 text-sm text-red-600 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 rounded-2xl mx-2 transition-all duration-300 hover:scale-105 flex items-center space-x-3"
-                      >
-                        <LogOut className="h-4 w-4" />
-                        <span>{t('auth.signOut')}</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
             </div>
-          </div>
-        </div>
-      </nav>
+            <div className="flex items-center space-x-8">
+            <a href="#dashboard" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Dashboard</a>
+            <a href="#reports" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Reports</a>
+            <a href="#profile" className="text-white hover:text-yellow-300 transition-colors font-semibold drop-shadow">Profile</a>
+            </div>
+        </nav>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Welcome Section */}
-        <div className="mb-8">
-          <h2 className={`${isMobile ? 'text-2xl' : 'text-3xl'} font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2`}>
-            Welcome, {userProfile?.name || user.email?.split('@')[0]}
-          </h2>
-          <p className={`text-gray-600 ${isMobile ? 'text-base' : 'text-lg'} font-medium`}>
-            {isMobile ? 'मोबाइल अनुप्रयोग प्रणाली' : t('dashboard.overview')}
+        {/* Hero Image Slider */}
+        <ImageSlider />
+
+
+        {/* Stats Section */}
+        <section className="relative -mt-16 z-30 max-w-7xl mx-auto px-8">
+            <div className="bg-gradient-to-r from-yellow-400 via-green-400 to-amber-500 rounded-2xl shadow-2xl p-1">
+            <div className="bg-white rounded-xl p-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+                {stats.map((stat, index) => (
+                <div key={index} className="text-center py-4">
+                    <div className="flex justify-center mb-3">
+                    <div className="bg-gradient-to-br from-yellow-400 to-amber-500 p-3 rounded-xl shadow-lg">
+                        <stat.icon className="w-6 h-6 text-brown-900" />
+                    </div>
+                    </div>
+                    <div className="text-3xl font-bold text-brown-800 mb-1">{stat.value}</div>
+                    <div className="text-sm text-brown-600 font-semibold">{stat.label}</div>
+                </div>
+                ))}
+            </div>
+            </div>
+        </section>        
+
+      {/* Applications Section */}
+      <section className="max-w-7xl mx-auto px-8 py-20">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl font-bold bg-gradient-to-r from-yellow-600 via-green-600 to-amber-700 bg-clip-text text-transparent mb-4">Employee Applications</h2>
+          <p className="text-xl text-brown-700 max-w-2xl mx-auto font-medium">
+            Streamlined tools for efficient government operations and workforce management
           </p>
-          {isMobile && (
-            <div className="mt-3 flex items-center space-x-2 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-2 rounded-2xl shadow-lg">
-              <Smartphone className="h-5 w-5 text-blue-600" />
-              <span className="text-sm text-blue-600 font-semibold">Mobile Application</span>
-            </div>
-          )}
         </div>
 
-        {/* Systems Grid */}
-        {visibleSystems.length === 0 ? (
-          renderNoAccessMessage()
-        ) : (
-          <div className={`grid grid-cols-1 ${isMobile ? 'gap-4' : 'lg:grid-cols-2 gap-8'}`}>
-          {visibleSystems.map((system) => (
-            <div 
-              key={system.id}
-              className={`${system.color} ${system.hoverColor} ${isMobile ? 'rounded-3xl' : 'rounded-3xl'} shadow-xl border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer ${isMobile ? 'hover:scale-105' : 'transform hover:-translate-y-2 hover:scale-105'} group`}
-              onClick={() => handleAppClick(system.id)}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {applications.map((app, index) => (
+            <a
+              key={index}
+              href={app.url}
+              className="group relative bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-yellow-200 hover:border-yellow-400"
             >
-              {/* System Header - Full card now has gradient */}
-              <div className={`${isMobile ? 'p-6' : 'p-8'} h-full`}>
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-4">
-                    <div className={`bg-white/30 backdrop-blur-sm ${isMobile ? 'p-4' : 'p-5'} rounded-3xl shadow-2xl group-hover:scale-110 transition-all duration-500`}>
-                      <system.icon className={`${isMobile ? 'h-6 w-6' : 'h-8 w-8'} text-white`} />
-                    </div>
-                    <div>
-                      <h3 className={`${isMobile ? 'text-lg' : 'text-xl'} font-bold text-white mb-1 drop-shadow-lg`}>
-                        {system.name}
-                      </h3>
-                      <p className={`${isMobile ? 'text-xs' : 'text-sm'} text-white/90 font-medium drop-shadow`}>{system.fullName}</p>
-                      <p className={`${isMobile ? 'text-xs' : 'text-sm'} text-white/80 mt-1 drop-shadow`}>{system.description}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className={`inline-flex items-center ${isMobile ? 'px-3 py-1.5' : 'px-4 py-2'} rounded-2xl text-xs font-semibold bg-white/30 text-white backdrop-blur-sm shadow-lg`}>
-                      {system.type}
-                    </span>
-                    <ArrowRight className={`${isMobile ? 'h-5 w-5' : 'h-6 w-6'} text-white/80 group-hover:translate-x-1 transition-all duration-300`} />
-                  </div>
+              <div className={`absolute inset-0 bg-gradient-to-br ${app.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
+              <div className="p-8">
+                <div className={`inline-flex p-4 rounded-xl bg-gradient-to-br ${app.color} mb-6 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
+                  <app.icon className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-brown-900 mb-3 group-hover:text-green-700 transition-colors">
+                  {app.title}
+                </h3>
+                <p className="text-brown-600 mb-6 leading-relaxed">
+                  {app.description}
+                </p>
+                <div className="flex items-center text-green-700 font-bold group-hover:gap-2 transition-all">
+                  <span>Launch Application</span>
+                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
-        )}
-      </main>
+      </section>
+
+      
+
+    <footer className="bg-gradient-to-r from-[#3b2b24] via-[#6b4f3f] to-[#3b2b24] text-yellow-400 py-12 border-t-4 border-yellow-500">
+        <div className="max-w-7xl mx-auto px-8">
+          {/* <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="bg-gradient-to-br from-yellow-400 to-amber-500 p-2 rounded-lg">
+                  <Building2 className="w-6 h-6 text-brown-900" />
+                </div>
+                <span className="font-bold text-lg text-yellow-300">Employee System</span>
+              </div>
+              <p className="text-yellow-100 text-sm font-medium">
+                Committed to excellence in public service and community development.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4 text-yellow-300">Quick Links</h4>
+              <ul className="space-y-2 text-sm text-yellow-100">
+                <li><a href="#about" className="hover:text-yellow-300 transition-colors font-medium">About Us</a></li>
+                <li><a href="#services" className="hover:text-yellow-300 transition-colors font-medium">Services</a></li>
+                <li><a href="#news" className="hover:text-yellow-300 transition-colors font-medium">News & Updates</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4 text-yellow-300">Resources</h4>
+              <ul className="space-y-2 text-sm text-yellow-100">
+                <li><a href="#faq" className="hover:text-yellow-300 transition-colors font-medium">FAQ</a></li>
+                <li><a href="#forms" className="hover:text-yellow-300 transition-colors font-medium">Forms & Documents</a></li>
+                <li><a href="#accessibility" className="hover:text-yellow-300 transition-colors font-medium">Accessibility</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4 text-yellow-300">Connect</h4>
+              <ul className="space-y-2 text-sm text-yellow-100 font-medium">
+                <li>Phone: (555) 123-4567</li>
+                <li>Email: info@metrodistrict.gov</li>
+                <li>500 Government Plaza</li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t-2 border-yellow-600 pt-8 text-center text-sm text-yellow-200 font-medium">
+            <p>&copy; 2025 Metropolitan District. All rights reserved. | Privacy Policy | Terms of Service</p>
+          </div> */}
+        </div>
+      </footer>
       
       {/* Session Timeout Warning Modal */}
       <SessionTimeoutModal
