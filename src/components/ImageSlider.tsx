@@ -9,29 +9,44 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    image: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Employee Management System',
-    description: 'Streamlined workforce operations for efficient governance'
+    image: 'Anchaleshwar_Temple.jpg',
+    title: '',
+    description: 'Anchaleshwar Temple'
   },
   {
-    image: 'https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Digital Document Processing',
-    description: 'Secure and efficient file management for all departments'
+    image: 'Bhadravi_Jain_Temple.jpg',
+    title: '',
+    description: 'Bhadravi Jain Temple'
   },
   {
-    image: 'https://images.pexels.com/photos/3182773/pexels-photo-3182773.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Performance Tracking',
-    description: 'Monitor goals, achievements, and departmental metrics'
+    image: 'Bison_In_Tiger.jpg',
+    title: '',
+    description: 'Tadoba-Andhari Tiger Reserve'
   },
   {
-    image: 'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Team Collaboration',
-    description: 'Connect and coordinate across government departments'
+    image: 'Deer_In_Tadoba_National.jpg',
+    title: '',
+    description: 'Tadoba-Andhari Tiger Reserve'
   },
   {
-    image: 'https://images.pexels.com/photos/3182750/pexels-photo-3182750.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Attendance & Leave Management',
-    description: 'Automated tracking and approval workflows'
+    image: 'Ghoda_Jhari_Lake.jpg',
+    title: '',
+    description: 'Ghoda Jhari Lake'
+  },
+  {
+    image: 'Junona_Jungle_Jal_Mahal.jpg',
+    title: '',
+    description: 'Junona Jungle Jal Mahal'
+  },
+    {
+    image: 'Maha_Kali_Temple.jpg',
+    title: '',
+    description: 'Maha Kali Temple'
+  },
+    {
+    image: 'Vijasan_Hills.jpg',
+    title: '',
+    description: 'Vijasan Hills'
   }
 ];
 
@@ -97,7 +112,12 @@ export default function ImageSlider() {
                   {slide.title}
                 </h2>
                 <p
-                  className={`text-xl md:text-2xl text-green-200 font-semibold transition-all duration-1000 delay-500 drop-shadow-lg ${
+                  // className={`text-xl md:text-2xl text-green-200 font-semibold transition-all duration-1000 delay-500 drop-shadow-lg ${
+                  //   index === currentIndex
+                  //     ? 'translate-y-0 opacity-100'
+                  //     : 'translate-y-10 opacity-0'
+                  // }`}
+                  className={`absolute left-0 right-0 bottom-16 text-xl md:text-2xl text-yellow-300 font-semibold transition-all duration-1000 delay-500 drop-shadow-lg ${
                     index === currentIndex
                       ? 'translate-y-0 opacity-100'
                       : 'translate-y-10 opacity-0'
