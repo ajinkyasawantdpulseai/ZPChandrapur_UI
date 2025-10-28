@@ -941,14 +941,14 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
                 <img 
                 src="Zpchandrapurlogo.png" 
                 alt="ZP Chandrapur Logo" 
-                className="h-20 w-20 object-contain rounded-2xl shadow-lg"                />
+                className="h-24 w-24 object-contain rounded-2xl shadow-lg"/>
             </div>
             <div className="flex items-center space-x-3">
               <div>
-                <h1 className="text-white text-2xl font-bold tracking-tight drop-shadow-lg">
+                <h1 className="text-white text-3xl font-bold tracking-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                   {t('dashboard.title')}
                 </h1>
-                <p className="text-yellow-200 text-sm font-semibold">
+                <p className="text-[#f0e005] text-lg font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                   {t('dashboard.subtitle')}
                 </p>
               </div>
@@ -1057,38 +1057,87 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
       {/* Applications Section */}
       <section className="max-w-7xl mx-auto px-8 py-20">
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-yellow-600 via-green-600 to-amber-700 bg-clip-text text-transparent mb-4">Employee Applications</h2>
-          <p className="text-xl text-brown-700 max-w-2xl mx-auto font-medium">
-            Streamlined tools for efficient government operations and workforce management
-          </p>
+          <h2 className="text-5xl mb-3 font-bold bg-gradient-to-r from-yellow-600 via-green-600 to-amber-700 bg-clip-text text-transparent leading-tight py-2">{isMobile ? 'मोबाइल अनुप्रयोग प्रणाली' : t('dashboard.overview')}</h2>
+          {/* <p className="text-xl text-brown-700 max-w-2xl mx-auto font-medium">
+            System Overview
+          </p> */}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {applications.map((app, index) => (
-            <a
-              key={index}
-              href={app.url}
-              className="group relative bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-yellow-200 hover:border-yellow-400"
-            >
-              <div className={`absolute inset-0 bg-gradient-to-br ${app.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
-              <div className="p-8">
-                <div className={`inline-flex p-4 rounded-xl bg-gradient-to-br ${app.color} mb-6 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
-                  <app.icon className="w-8 h-8 text-white" />
+                {/* Systems Grid */}
+        {/* {visibleSystems.length === 0 ? (
+            renderNoAccessMessage()
+        ) : (
+            <div className={`grid grid-cols-1 ${isMobile ? 'gap-4' : 'lg:grid-cols-2 gap-8'}`}>
+                {visibleSystems.map((system) => (
+                <div 
+                    key={system.id}
+                    className={`${system.color} ${system.hoverColor} ${isMobile ? 'rounded-3xl' : 'rounded-3xl'} shadow-xl border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer ${isMobile ? 'hover:scale-105' : 'transform hover:-translate-y-2 hover:scale-105'} group`}
+                    onClick={() => handleAppClick(system.id)}
+                >
+                    <div className={`${isMobile ? 'p-6' : 'p-8'} h-full`}>
+                    <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center space-x-4">
+                        <div className={`bg-white/30 backdrop-blur-sm ${isMobile ? 'p-4' : 'p-5'} rounded-3xl shadow-2xl group-hover:scale-110 transition-all duration-500`}>
+                            <system.icon className={`${isMobile ? 'h-6 w-6' : 'h-8 w-8'} text-white`} />
+                        </div>
+                        <div>
+                            <h3 className={`${isMobile ? 'text-lg' : 'text-xl'} font-bold text-white mb-1 drop-shadow-lg`}>
+                            {system.name}
+                            </h3>
+                            <p className={`${isMobile ? 'text-xs' : 'text-sm'} text-white/90 font-medium drop-shadow`}>{system.fullName}</p>
+                            <p className={`${isMobile ? 'text-xs' : 'text-sm'} text-white/80 mt-1 drop-shadow`}>{system.description}</p>
+                        </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                        <span className={`inline-flex items-center ${isMobile ? 'px-3 py-1.5' : 'px-4 py-2'} rounded-2xl text-xs font-semibold bg-white/30 text-white backdrop-blur-sm shadow-lg`}>
+                            {system.type}
+                        </span>
+                        <ArrowRight className={`${isMobile ? 'h-5 w-5' : 'h-6 w-6'} text-white/80 group-hover:translate-x-1 transition-all duration-300`} />
+                        </div>
+                    </div>
+                    </div>
                 </div>
-                <h3 className="text-2xl font-bold text-brown-900 mb-3 group-hover:text-green-700 transition-colors">
-                  {app.title}
-                </h3>
-                <p className="text-brown-600 mb-6 leading-relaxed">
-                  {app.description}
-                </p>
-                <div className="flex items-center text-green-700 font-bold group-hover:gap-2 transition-all">
-                  <span>Launch Application</span>
-                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
+                ))}
+            </div>
+        )} */}
+
+
+        {visibleSystems.length === 0 ? (
+            renderNoAccessMessage()
+        ) : (
+            <div className={`grid grid-cols-1 ${isMobile ? 'gap-4' : 'md:grid-cols-2 gap-8'}`}>
+                {visibleSystems.map((system) => (
+                    <div
+                        key={system.id}
+                        onClick={() => handleAppClick(system.id)}
+                        className="group relative bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border-2 border-yellow-200 hover:border-yellow-400 cursor-pointer"
+                        >
+                    <div className={`absolute inset-0 bg-gradient-to-br ${system.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
+                    <div className="p-8">
+                        <div className={`inline-flex p-4 rounded-xl bg-gradient-to-br ${system.color} mb-5 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
+                        <system.icon className="w-8 h-8 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-bold text-brown-900 mb-1 group-hover:text-green-700 transition-colors">
+                        {system.name}
+                        </h3>
+                        <p className="text-brown-600 mb-2 leading-relaxed font-bold">
+                            {system.fullName}
+                        </p>
+                        <p className="text-brown-600 mb-6 leading-relaxed">
+                        {system.description}
+                        </p>
+                        <div className="flex items-center text-green-700 font-bold group-hover:gap-2 transition-all">
+                        <span>Launch Application</span>
+                        <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                    </div>
+                    </div>
+                ))}
+            </div>
+        )}
+
+        
+
       </section>
 
       
@@ -1131,10 +1180,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
                 <li>500 Government Plaza</li>
               </ul>
             </div>
-          </div>
-          <div className="border-t-2 border-yellow-600 pt-8 text-center text-sm text-yellow-200 font-medium">
-            <p>&copy; 2025 Metropolitan District. All rights reserved. | Privacy Policy | Terms of Service</p>
           </div> */}
+          <div className="border-t-2 border-yellow-600 pt-8 text-center text-sm text-yellow-200 font-medium">
+            <p>&copy; 2025 ZP Chandrapur, Govt of Maharashtra. All rights reserved.</p>
+          </div>
         </div>
       </footer>
       

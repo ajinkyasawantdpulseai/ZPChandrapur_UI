@@ -9,24 +9,24 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    image: 'Anchaleshwar_Temple.jpg',
-    title: '',
-    description: 'Anchaleshwar Temple'
-  },
-  {
-    image: 'Bhadravi_Jain_Temple.jpg',
-    title: '',
-    description: 'Bhadravi Jain Temple'
-  },
-  {
     image: 'Bison_In_Tiger.jpg',
     title: '',
     description: 'Tadoba-Andhari Tiger Reserve'
   },
   {
+  image: 'Bhadravi_Jain_Temple.jpg',
+  title: '',
+  description: 'Bhadravi Jain Temple'
+  },
+    {
     image: 'Deer_In_Tadoba_National.jpg',
     title: '',
     description: 'Tadoba-Andhari Tiger Reserve'
+  },
+  {
+    image: 'Anchaleshwar_Temple.jpg',
+    title: '',
+    description: 'Anchaleshwar Temple'
   },
   {
     image: 'Ghoda_Jhari_Lake.jpg',
@@ -94,7 +94,7 @@ export default function ImageSlider() {
                 : 'opacity-0 scale-105'
             }`}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-brown-900/90 via-amber-900/70 to-green-900/90 z-10"></div>
+<div className="absolute inset-0 bg-gradient-to-r from-[#edb742]/30 via-amber-900/40 to-green-900/30 z-10"></div>
             <img
               src={slide.image}
               alt={slide.title}
@@ -162,7 +162,7 @@ export default function ImageSlider() {
         ))}
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-amber-50 to-transparent z-20"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-amber-50 to-transparent z-20"></div>
     </div>
   );
 }
