@@ -1057,10 +1057,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onSignOut }) => {
       {/* Applications Section */}
       <section className="max-w-7xl mx-auto px-8 py-20">
         <div className="text-center mb-16">
-          <h2 className="text-5xl mb-3 font-bold bg-gradient-to-r from-yellow-600 via-green-600 to-amber-700 bg-clip-text text-transparent leading-tight py-2">{isMobile ? 'मोबाइल अनुप्रयोग प्रणाली' : t('dashboard.overview')}</h2>
-          {/* <p className="text-xl text-brown-700 max-w-2xl mx-auto font-medium">
-            System Overview
-          </p> */}
+          <h2 className="text-5xl mb-3 font-bold bg-gradient-to-r from-yellow-600 via-green-600 to-amber-700 bg-clip-text text-transparent leading-tight py-2">{isMobile ? 'मोबाइल अनुप्रयोग प्रणाली' : t('dashboard.applicationsHeading')}</h2>
+          <p className="text-2xl text-[#4b2e05] max-w-2xl mx-auto font-semibold">
+            Welcome, {userProfile?.name || user.email?.split('@')[0]}
+          </p>
         </div>
 
                 {/* Systems Grid */}

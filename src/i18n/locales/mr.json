@@ -61,7 +61,8 @@
     "quickActions": "त्वरित क्रिया",
     "recentActivity": "अलीकडील क्रियाकलाप",
     "systemStatus": "प्रणाली स्थिती",
-    "notifications": "सूचना"
+    "notifications": "सूचना",
+    "applicationsHeading": "एकात्मिक अनुप्रयोग प्रणाली विहंगावलोकन"
   },
   "systems": {
     "erms": {
@@ -104,7 +105,7 @@
       "mobileApplication": "मोबाइल अनुप्रयोग"
     },
     "pesa": {
-      "name": "PESA 5%",
+      "name": "PESA",
       "fullName": "PESA 5% निधी व्यवस्थापन प्रणाली",
       "description": "घटकांमध्ये PESA निधी वापराचा मागोवा आणि व्यवस्थापन करा",
       "totalFund": "एकूण निधी",

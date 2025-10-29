@@ -61,7 +61,8 @@
     "quickActions": "Quick Actions",
     "recentActivity": "Recent Activity",
     "systemStatus": "System Status",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "applicationsHeading": "Integrated Applications System Overview"
   },
   "systems": {
     "erms": {
@@ -104,7 +105,7 @@
       "mobileApplication": "Mobile Application"
     },
     "pesa": {
-      "name": "PESA 5%",
+      "name": "PESA",
       "fullName": "PESA 5% Fund Management System",
       "description": "Track and manage PESA fund utilization across components",
       "totalFund": "Total Fund",

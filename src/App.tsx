@@ -178,8 +178,19 @@ function App() {
 
             {/* Footer */}
             <div className="mt-8 text-center">
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 mb-2">
                 {t('auth.secureAccess', '© 2025 ZP Chandrapur,Govt of Maharashtra. All rights reserved.')}
+              </p>
+              <p className="text-xs text-gray-500">
+                {t('auth.secureAccess', 'Developed by')}{' '}
+                <a
+                  href="https://dpulsai.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-500 hover:underline"
+                >
+                  DepulseAI
+                </a>
               </p>
             </div>
           </div>
